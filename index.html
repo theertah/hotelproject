@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: antiquewhite;
+            margin: 50px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 4px solid black;
+            width:500px;
+         
+        }
+    *{
+        background-color: bisque;
+        text-align: center;
+        font-family: cursive;
+        font-size: 15px;
+     }
+    h2{
+        font-family: 'Times New Roman', Times, serif;
+        color: blanchedalmond;
+        font-size: 40px;
+        background-color: rgb(76, 54, 29);
+    }
+    h3{
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        color:blanchedalmond ;
+        background-color: rgb(76, 54, 29);
+    }
+  
+        </style>
+
+</head>
+<body>
+     <h2>Hotel Billing System</h2>
+    <label>Room type:
+        <select name="" id="roomType">
+            <option value="single">Single(rs1000/night)
+
+            </option>
+            <option value="double">Double(rs1500/night)
+
+            </option>
+            <option value="family">Family(rs3000/night)
+
+            </option>
+            <option value="suite">Suite(rs5000/night)
+
+            </option>
+        </select>
+    </label>
+    <br><br>
+    <label for="">number of nights: <input id="nights" type="number" value="1" min="1"></label><br><br>
+    <label for=""><input type="checkbox" id="breakfast">Breakfast(rs.150)</label><br><br>
+    <label for=""><input type="checkbox" id="laundry">Laundry(rs.100)</label><br><br>
+    <label for=""><input type="checkbox" id="transport">Transport(rs.200)</label><br><br>
+    <label for=""><input type="checkbox" id="lunch">Lunch(rs.150)</label><br><br>
+    <label for=""><input type="checkbox" id="pool">Pool(rs.300)</label><br><br>
+    <button id="calculate">Calculate</button>
+    <h3>Invoice</h3>
+    <pre id="Invoice"></pre>
+    <script>
+        const roomType=document.getElementById('roomType')
+        const nights=document.getElementById('nights')
+        const breakfast=document.getElementById('breakfast')
+        const laundry=document.getElementById('laundry')
+        const transport=document.getElementById('transport')
+        const calculate=document.getElementById('calculate')
+        const Invoice=document.getElementById('Invoice')
+
+        const roomPrice={
+            single:1000,
+            double:1500,
+            family:3000,
+            suite:5000 
+        };
+
+        calculate.addEventListener('click',function(){
+            const n=Number(nights.value)
+            if(Number.isNaN(n)||n<1){
+                Invoice.textContent='enter valid number of nights';
+                return;
+
+            }
+            const selectedRoom=roomType.value;
+            const roomRate=roomPrice[selectedRoom];
+            const roomCost=roomRate*n;
+            const breakfastCost=breakfast.checked?150*n:0;
+            const laundryCost=laundry.checked?100*n:0;
+            const transportCost=transport.checked?200*n:0;
+            const lunchCost=lunch.checked?150*n:0;
+            const poolCost=pool.checked?300*n:0;
+            const subTotal=roomCost+laundryCost+transportCost+lunchCost+poolCost;
+
+            const tax=Math.round(subTotal*0.12);
+            const grandTotal=subTotal+tax
+            let txt='';
+            txt+= `Room Type: ${selectedRoom} @ ${roomRate}/night\n`;
+            txt+= `nights: ${n}\n`;
+            txt+= `room cost: ${roomCost}\n`;
+            txt+= `breakfast Cost:${breakfastCost}\n`;
+            txt+= `laundry: ${laundryCost}\n`;
+            txt+= `transport: ${transportCost}\n`;
+            txt+= `lunch: ${lunchCost}\n`;
+            txt+= `pool: ${poolCost}\n`;
+            txt+= `subtotal: ${subTotal}\n`;
+            txt+= `tax: ${tax}\n`;
+            txt+= `grand total: ${grandTotal}\n`;
+
+            Invoice.textContent= txt;
+
+        });
+    </script> 
+</body>
+</html>
